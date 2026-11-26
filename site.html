@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tension — a page played by hand</title>
+    <link rel="stylesheet" href="/src/site.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="./site.html">Tension</a>
+      <nav>
+        <a href="./site.html#controls">Controls</a>
+        <div class="menu">
+          <button type="button" class="menu__head" aria-haspopup="true">Notes</button>
+          <div class="menu__list" role="menu">
+            <a role="menuitem" href="./site.html?p=notes#notes">On aiming</a>
+            <a role="menuitem" href="./site.html?p=notes#scroll">On scrolling</a>
+            <a role="menuitem" href="./site.html?p=notes#limits">What a hand cannot do</a>
+          </div>
+        </div>
+        <a href="./site.html?p=two" id="page-two">Page two</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker" id="where">A page played by hand</p>
+        <h1>Point.<br />Pinch.<br /><span>Pull the page.</span></h1>
+        <p class="lede">
+          Aim with an open hand, pinch to press, pinch and drag to scroll, and throw it to let the page run on. Sweep an open hand to go
+          back. Hold an open palm still to close whatever is open.
+        </p>
+        <div class="row">
+          <button type="button" class="btn btn--solid" id="count">Pressed 0 times</button>
+          <button type="button" class="btn" id="open-dialog">Open a dialog</button>
+        </div>
+      </section>
+
+      <section id="controls" class="grid">
+        <article class="card">
+          <h2>Switches</h2>
+          <label class="switch"><input type="checkbox" id="sw" /> <span>Night light</span></label>
+          <fieldset class="radios">
+            <legend>Material</legend>
+            <label><input type="radio" name="mat" value="glass" checked /> Glass</label>
+            <label><input type="radio" name="mat" value="chrome" /> Chrome</label>
+            <label><input type="radio" name="mat" value="ink" /> Ink</label>
+          </fieldset>
+        </article>
+
+        <article class="card">
+          <h2>Slider</h2>
+          <input type="range" id="vol" min="0" max="100" value="30" aria-label="Level" />
+          <p class="small">Level <b id="vol-out">30</b></p>
+          <h2>Choice</h2>
+          <select id="pick" aria-label="Form">
+            <option>Drop</option>
+            <option>Ring</option>
+            <option>Knot</option>
+            <option>Cube</option>
+            <option>Gyroid</option>
+            <option>Jellyfish</option>
+          </select>
+          <p class="small">Chosen <b id="pick-out">Drop</b></p>
+        </article>
+
+        <article class="card">
+          <h2>Words</h2>
+          <form id="note-form">
+            <input type="text" id="name" placeholder="Your name" autocomplete="off" />
+            <textarea id="note" rows="3" placeholder="A note (type it, or dictate it)"></textarea>
+            <input type="file" id="file" aria-label="A file" />
+            <button class="btn btn--solid" type="submit">Send</button>
+          </form>
+          <p class="small" id="form-out"></p>
+        </article>
+
+        <article class="card">
+          <h2>Drag me</h2>
+          <div class="pad" id="pad" data-hand-drag><span class="puck" id="puck"></span></div>
+          <p class="small">This box drags on its own, as a canvas or a map would.</p>
+        </article>
+      </section>
+
+      <section class="strip-wrap">
+        <h2>Sideways</h2>
+        <div class="strip" id="strip">
+          <figure>01<figcaption>Drop</figcaption></figure>
+          <figure>02<figcaption>Ring</figcaption></figure>
+          <figure>03<figcaption>Knot</figcaption></figure>
+          <figure>04<figcaption>Cube</figcaption></figure>
+          <figure>05<figcaption>Gyroid</figcaption></figure>
+          <figure>06<figcaption>Jellyfish</figcaption></figure>
+          <figure>07<figcaption>Your model</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="two">
+        <article>
+          <h2>A box that scrolls</h2>
+          <div class="box" id="box">
+            <ol>
+              <li>Pinch inside this box and drag: the box scrolls first.</li>
+              <li>At its end, the page takes over.</li>
+              <li>Throw it and it runs on, then settles.</li>
+              <li>Pinch without moving and it is a click.</li>
+              <li>Move more than a fingertip and it is a scroll.</li>
+              <li>Clicks land where you aimed before the fingers closed.</li>
+              <li>A second hand never steals the first one's press.</li>
+              <li>If the hand leaves mid-press, nothing is clicked.</li>
+              <li>Hover states follow the hand, ancestors included.</li>
+              <li>Sliders, selects and fields answer too.</li>
+            </ol>
+          </div>
+        </article>
+        <article id="notes">
+          <h2>Questions</h2>
+          <details>
+            <summary>Why do new-tab links open here?</summary>
+            <p>Browsers only open tabs for a real click. A hand's pinch is not one, so the link opens in this tab.</p>
+          </details>
+          <details id="scroll">
+            <summary>Why does my site need a hover class?</summary>
+            <p>Pointer events made by script never match <code>:hover</code>. Tension adds <code>.hand-hover</code> to whatever the hand aims at, and its ancestors.</p>
+          </details>
+          <details id="limits">
+            <summary>What can a hand not do?</summary>
+            <p>Choose a file, open a colour picker, go full screen or open a pop-up: each needs a real click.</p>
+          </details>
+          <p><a href="https://example.com" target="_blank" rel="noopener">A link that would open a new tab</a></p>
+        </article>
+      </section>
+
+      <section class="long">
+        <h2>Room to scroll</h2>
+        <p>
+          Matter at rest. A torus with nothing inside. A ribbon that twists three half-turns on its way around. Six faces, softened. A sphere
+          carved by a minimal surface that never meets itself. A bell that beats on its own, trailing eight tentacles.
+        </p>
+        <p>Each of them answers to the same hands that are reading this page.</p>
+      </section>
+    </main>
+
+    <dialog id="dialog">
+      <h2>A dialog</h2>
+      <p>Hold an open palm still to close it, or pinch the button.</p>
+      <button type="button" class="btn btn--solid" id="close-dialog">Close</button>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/site.ts"></script>
+  </body>
+</html>

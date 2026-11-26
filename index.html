@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tension — surface tension, in your hands</title>
+    <meta name="description" content="Liquid glass, chrome, oil and ink that answer to your bare hands through a webcam. Pull drops out, tear it apart, steer the web and the desktop. Nothing touched, nothing uploaded." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:title" content="Tension — surface tension, in your hands" />
+    <meta property="og:description" content="Liquid matter that answers to your bare hands through a webcam. Nothing touched, nothing uploaded." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- before any stylesheet arrives: black, and nothing that should start hidden may flash -->
+    <style>
+      html, body { background: #000; color: #f4f5f7; margin: 0; }
+      #drop, #toast, .coach, .lost, .debug, .ui { opacity: 0; }
+    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23fff'/%3E%3Ccircle cx='23' cy='8' r='2.6' fill='%23fff'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="stage" aria-hidden="true"></div>
+
+    <main id="ui" class="ui">
+      <header class="top">
+        <a class="mark" href="#" aria-label="Tension, home">Tension</a>
+        <p class="line">Surface tension, in your hands</p>
+        <nav class="acts" aria-label="Acts">
+          <button class="act is-on" data-act="object" data-dwell><i>01</i>Matter</button>
+          <button class="act" data-act="page" data-dwell><i>02</i>Web</button>
+          <button class="act" data-act="desk" data-dwell><i>03</i>Desktop</button>
+        </nav>
+      </header>
+
+      <!-- Act I: what the matter is -->
+      <section class="plate" data-for="object">
+        <div class="plate__count"><span id="plate-index">01</span><span class="plate__of">/<span id="plate-total">04</span></span></div>
+        <h1 class="plate__title" id="plate-title"></h1>
+        <p class="plate__note" id="plate-note"></p>
+        <div class="mats" id="mats" role="group" aria-label="Material">
+          <button class="mat" data-mat="0" data-dwell><i class="mat__dot mat__dot--glass"></i>Glass</button>
+          <button class="mat" data-mat="1" data-dwell><i class="mat__dot mat__dot--chrome"></i>Chrome</button>
+          <button class="mat" data-mat="2" data-dwell><i class="mat__dot mat__dot--oil"></i>Oil</button>
+          <button class="mat" data-mat="3" data-dwell><i class="mat__dot mat__dot--ink"></i>Ink</button>
+        </div>
+        <div class="plate__nav">
+          <button class="nudge" id="prev" aria-label="Previous form" data-dwell>
+            <svg viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" /></svg>
+          </button>
+          <button class="nudge" id="next" aria-label="Next form" data-dwell>
+            <svg viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6" /></svg>
+          </button>
+          <label class="linkish bring">
+            <input type="file" id="file" accept=".glb,.gltf" hidden />
+            Drop in a .glb
+          </label>
+        </div>
+      </section>
+
+      <section class="legend" data-for="object" aria-label="Gestures">
+        <ol>
+          <li data-g="turn"><b>Pinch, drag</b><span>turn it</span></li>
+          <li data-g="two"><b>Both hands</b><span>zoom, twist, move</span></li>
+          <li data-g="pull"><b>Pinch the edge</b><span>pull a drop away</span></li>
+          <li data-g="sweep"><b>Sweep</b><span>next form</span></li>
+          <li data-g="hold"><b>Still palm</b><span>back to rest</span></li>
+        </ol>
+      </section>
+
+      <!-- Act II -->
+      <section class="page-act" data-for="page" hidden>
+        <div class="page-act__frame">
+          <iframe id="page-frame" title="Website under gesture control" src="about:blank"></iframe>
+        </div>
+        <form class="page-act__bar" id="page-form">
+          <span class="page-act__label">Steering</span>
+          <input id="page-url" name="url" spellcheck="false" autocomplete="off" />
+          <button type="submit" data-dwell>Open</button>
+        </form>
+        <p class="page-act__status" id="page-status" role="status"></p>
+      </section>
+      <section class="legend legend--page" data-for="page" hidden aria-label="Gestures for the web">
+        <ol>
+          <li data-g="aim"><b>Point</b><span>aim</span></li>
+          <li data-g="click"><b>Pinch</b><span>click</span></li>
+          <li data-g="scroll"><b>Pinch, drag</b><span>scroll</span></li>
+          <li data-g="sweep"><b>Sweep</b><span>back, forward</span></li>
+        </ol>
+      </section>
+
+      <!-- Act III -->
+      <section class="desk-act" data-for="desk" hidden>
+        <h2 class="desk-act__title">Your desktop,<br /><span>at arm's length.</span></h2>
+        <p class="desk-act__body">
+          A small companion on this computer hands the system pointer to your hand. Point to move,
+          pinch to click and drag, make a fist and lift to scroll, sweep to switch desktops.
+          It listens only on this machine, and only while armed.
+        </p>
+        <p class="desk-act__mobile">This act drives a computer's own pointer. Open Tension on a laptop or desktop with a webcam to try it.</p>
+        <div class="desk-act__status">
+          <span class="lamp" id="desk-lamp"></span>
+          <span id="desk-status">Companion not found</span>
+          <button class="linkish desk-act__retry" id="desk-retry" type="button" data-dwell hidden>Check again</button>
+        </div>
+        <pre class="desk-act__cmd"><code id="desk-cmd">python tension_desk.py</code></pre>
+        <p class="desk-act__get"><a id="desk-get" class="linkish" href="#" target="_blank" rel="noopener" hidden>Get the companion: one Python file, no dependencies on Windows</a></p>
+        <div class="desk-act__row">
+          <button class="pill" id="desk-arm" data-dwell disabled>Arm the desktop</button>
+          <span class="desk-act__hint">A still palm or Esc disarms it, always.</span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="foot__status" id="status">
+          <button class="pill pill--solid" id="camera-btn">
+            <span class="pill__eye" aria-hidden="true"></span>
+            <span id="camera-label">Use your hands</span>
+          </button>
+          <span class="foot__alt" id="status-alt">or drag to turn, scroll to zoom</span>
+        </div>
+        <div class="foot__end">
+          <a class="linkish" id="source-link" href="#" target="_blank" rel="noopener" hidden>Source</a>
+          <button class="linkish sound" id="sound-btn" data-dwell aria-pressed="false">
+            <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label">Sound off</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- pointers for each tracked hand -->
+    <div id="cursors" aria-hidden="true"></div>
+
+    <aside class="coach" id="coach" hidden aria-live="polite">
+      <ol class="coach__steps" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      <p class="coach__text" id="coach-text"></p>
+      <button class="coach__skip" id="coach-skip" data-dwell>Skip</button>
+    </aside>
+
+    <p class="debug" id="debug" hidden></p>
+
+    <div id="lost" class="lost" hidden>
+      <p>The graphics card reset the scene.</p>
+      <button class="pill pill--solid" id="lost-reload">Start again</button>
+    </div>
+
+    <div id="drop" aria-hidden="true"><p>Let go to drop it in</p></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

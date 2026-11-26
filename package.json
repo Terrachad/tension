@@ -1,0 +1,30 @@
+{
+  "name": "tension",
+  "version": "0.1.0",
+  "description": "Tension: liquid matter that answers to your bare hands, plus the web and the desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "vite build -c vite.hands.config.ts --mode bridge --logLevel warn",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build -c vite.hands.config.ts --mode bridge && vite build && vite build -c vite.hands.config.ts",
+    "preview": "vite preview",
+    "setup:model": "node tools/fetch-model.mjs",
+    "test": "vitest run",
+    "build:bridge": "vite build -c vite.hands.config.ts --mode bridge",
+    "build:hands": "vite build -c vite.hands.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.0",
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "postprocessing": "^6.39.6",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "playwright": "^1.65.0",
+    "typescript": "5.6",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+dist-hands/
+
+# fetched or built by the scripts (npm run setup:model, npm run dev)
+public/mediapipe/
+public/tension-bridge.js
+
+# local material: device recordings, comparison sources, scratch scripts
+diag-reports/
+dev/
+review-shots/
+tools/local/
+
+# editor and OS
+.DS_Store
+Thumbs.db
+*.log
+
+# python
+__pycache__/
+*.pyc
