@@ -24,7 +24,7 @@ Without a camera, the mouse and touch work the matter. After nine idle seconds, 
 | --- | --- |
 | ![A sample page steered by hand inside Tension](docs/media/web.jpg) | ![The desktop act, waiting for its companion](docs/media/desktop.jpg) |
 
-![Tension on a phone: the matter and the web act](docs/media/phone.jpg)
+<p align="center"><img src="docs/media/phone.jpg" width="560" alt="Tension on a phone: the matter and the web act"></p>
 
 ## How it works
 
