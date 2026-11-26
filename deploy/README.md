@@ -19,6 +19,7 @@ Tension is a static site: `dist/` after `npm run build`. Any host that serves fi
 
    ```bash
    deploy/deploy.sh user@host /path/to/document/root [ssh port]
+   DEPLOY_SSH_KEY=~/.ssh/my_key deploy/deploy.sh ...   # with a specific key
    ```
 
    The script:

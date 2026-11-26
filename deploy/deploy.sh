@@ -2,6 +2,7 @@
 # Builds Tension and uploads it to a host over SSH.
 #
 #   deploy/deploy.sh <user@host> <remote document root> [ssh port]
+#   DEPLOY_SSH_KEY=~/.ssh/my_key deploy/deploy.sh ...   (a specific key)
 #
 # Set "site" in site.config.json to the public https address first: the share
 # image and canonical link are built from it. Needs ssh, tar and curl (Git Bash
@@ -27,7 +28,9 @@ npm run build
 cp deploy/.htaccess dist/.htaccess
 
 echo "Uploading dist/ ($(du -sh dist | cut -f1)) to $target:$dir"
-tar -C dist -czf - . | ssh -p "$port" "$target" "mkdir -p '$dir' && tar -xzf - -C '$dir'"
+key=()
+[ -n "${DEPLOY_SSH_KEY:-}" ] && key=(-i "$DEPLOY_SSH_KEY")
+tar -C dist -czf - . | ssh "${key[@]}" -p "$port" "$target" "mkdir -p '$dir' && tar -xzf - -C '$dir'"
 
 echo "Checking $site"
 check() {
