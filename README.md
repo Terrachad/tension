@@ -119,3 +119,7 @@ The hand model and its runtime are served by the site itself. Frames go from the
 - [three.js](https://threejs.org), MIT.
 - [postprocessing](https://github.com/pmndrs/postprocessing), Zlib.
 - [Mona Sans](https://github.com/github/mona-sans), SIL Open Font License 1.1.
+
+## License
+
+Copyright 2026 Vladyslav Olshevkyi. All rights reserved. The source is published to be read; reusing it needs permission. The third-party components above keep their own licences.

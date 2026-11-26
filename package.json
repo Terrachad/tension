@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "description": "Tension: liquid matter that answers to your bare hands, plus the web and the desktop",
   "private": true,
+  "license": "UNLICENSED",
+  "repository": "github:Terrachad/tension",
   "type": "module",
   "scripts": {
     "predev": "vite build -c vite.hands.config.ts --mode bridge --logLevel warn",
