@@ -30,7 +30,7 @@ cp deploy/.htaccess dist/.htaccess
 echo "Uploading dist/ ($(du -sh dist | cut -f1)) to $target:$dir"
 key=()
 [ -n "${DEPLOY_SSH_KEY:-}" ] && key=(-i "$DEPLOY_SSH_KEY")
-tar -C dist -czf - . | ssh "${key[@]}" -p "$port" "$target" "mkdir -p '$dir' && tar -xzf - -C '$dir'"
+tar -C dist -czf - . | ssh ${key[@]+"${key[@]}"} -p "$port" "$target" "mkdir -p '$dir' && tar -xzf - -C '$dir'"
 
 echo "Checking $site"
 check() {
