@@ -1,0 +1,56 @@
+# Tension: host configuration for Apache or LiteSpeed.
+#
+# Copied into the document root beside index.html by deploy/deploy.sh. Every
+# block is wrapped in <IfModule>, so a host without a module serves the site
+# correctly, just without that improvement, instead of failing with a 500.
+
+# ------------------------------------------------------------------ types
+<IfModule mod_mime.c>
+  AddType application/javascript    .js .mjs
+  AddType application/wasm          .wasm
+  # the hand model (a zip of model files): served as is, never compressed again
+  AddType application/octet-stream  .task
+  AddType model/gltf-binary         .glb
+  AddType font/woff2                .woff2
+</IfModule>
+
+DirectoryIndex index.html
+
+# ------------------------------------------------------------------ https
+# The camera works on secure origins only.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ------------------------------------------------------------------ compression
+# Text only: wasm benefits too; the model, images and fonts are already compressed.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json application/wasm image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/wasm image/svg+xml
+</IfModule>
+
+# ------------------------------------------------------------------ caching
+<IfModule mod_headers.c>
+  # stable names (the pages, share image, bridge, model and its runtime):
+  # revalidate, so a new deploy is seen at once
+  <FilesMatch "\.(html|jpg|js|css|wasm|task|glb)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # built files carry a content hash in their names: a year, never revalidated
+  # (this section comes later, so it wins for those files)
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # ---------------------------------------------------------------- security
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # the camera for this site only; nothing else that a page could ask for
+  Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
