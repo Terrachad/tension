@@ -2,6 +2,8 @@
 
 Liquid matter you shape with your bare hands, through an ordinary webcam.
 
+**[tension.vo.digital](https://tension.vo.digital)**: a laptop or desktop with a webcam shows it best, and a phone works too.
+
 Tension is a browser study in real-time hand tracking, gesture design and ray-marched rendering. A refractive liquid hangs in a black void. You turn it, stretch it and pull drops out of it in mid-air. The same hands then steer web pages and the desktop pointer. Everything runs on the device; no video leaves it.
 
 ![Tension: the Drop in glass, refracting its own name](docs/media/hero.jpg)
